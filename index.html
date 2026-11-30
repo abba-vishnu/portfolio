@@ -29,6 +29,32 @@
 
     <!-- Config File & Modular Script -->
     <script src="config.js"></script>
+	
+	<!-- Theme-adaptive browser tab icons -->
+    <link id="favicon-light" rel="icon" href="assets/images/favicon-light.svg" media="(prefers-color-scheme: light)">
+    <link id="favicon-dark" rel="icon" href="assets/images/favicon-dark.svg" media="(prefers-color-scheme: dark)">
+    <script>
+        (function() {
+            if (typeof SITE_CONFIG === "undefined") return;
+            var neutral = SITE_CONFIG.faviconNeutral || "";
+
+            function applyIcon(el, href) {
+                if (!el) return;
+                var target = href || neutral;
+                if (!target) return;
+                el.href = target;
+                if (/\.svg(\?|$)/i.test(target)) {
+                    el.type = "image/svg+xml";
+                } else {
+                    el.removeAttribute("type");
+                }
+            }
+
+            applyIcon(document.getElementById("favicon-light"), SITE_CONFIG.faviconLight);
+            applyIcon(document.getElementById("favicon-dark"), SITE_CONFIG.faviconDark);
+        })();
+    </script>
+	
     <!-- Lottie player: its URL lives in SITE_CONFIG.lottiePlayerSrc (config.js), so it only changes in one place -->
     <script>
         (function() {

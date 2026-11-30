@@ -19,6 +19,11 @@ const SITE_CONFIG = {
         vimeo: "https://vimeo.com/showcase/10034777"
     },
 
+	// Theme-adaptive browser tab icons
+    faviconLight: "assets/images/favicon-light.svg",
+    faviconDark: "assets/images/favicon-dark.svg",
+	faviconNeutral: "assets/images/favicon-neutral.svg",
+	
     // Hero banner video (plays full-width at the top of the home page)
     heroVideo: {
         platform: "vimeo",

@@ -351,6 +351,9 @@ const DEFAULTS = {
     workbookImages: [],
     workbookPath: "assets/images/workbook/",
     fallbackImage: "assets/images/home/missing_asset_fallback.png",
+	faviconLight: "assets/images/favicon-light.svg",
+    faviconDark: "assets/images/favicon-dark.svg",
+	faviconNeutral: "assets/images/favicon-neutral.svg",
     lottieFiles: [],
     lottiePath: "assets/lottie/",
     lottiePlayerSrc: "https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js",
@@ -435,7 +438,10 @@ const FORMS = {
         ["heroPoster", "Poster image path", "text", "Shown before the video loads. Relative to the site root.", true]
     ],
     "#form-assets": [
-        ["fallbackImage", "Fallback image", "text", "Shown across the whole site whenever an image or animation fails to load.", true]
+        ["faviconLight", "Light theme tab icon", "text", "Shown in browser tabs when the system/browser uses a light theme.", true],
+        ["faviconDark", "Dark theme tab icon", "text", "Shown in browser tabs when the system/browser uses a dark theme.", true],
+		["faviconNeutral", "Dark theme tab icon", "text", "Shown in browser tabs, used as a fallback.", true],
+		["fallbackImage", "Fallback image", "text", "Shown across the whole site whenever an image or animation fails to load.", true]
     ],
     "#form-workbook": [
         ["workbookPath", "Workbook folder", "text", "Uploads are saved here. Keep the trailing slash."]
