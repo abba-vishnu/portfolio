@@ -19,11 +19,6 @@ const SITE_CONFIG = {
         vimeo: "https://vimeo.com/showcase/10034777"
     },
 
-	// Theme-adaptive browser tab icons
-    faviconLight: "assets/images/favicon-light.svg",
-    faviconDark: "assets/images/favicon-dark.svg",
-	faviconNeutral: "assets/images/favicon-neutral.svg",
-	
     // Hero banner video (plays full-width at the top of the home page)
     heroVideo: {
         platform: "vimeo",
@@ -48,7 +43,32 @@ const SITE_CONFIG = {
         {
             file: "Animals-RunWild.webp",
             tag: "ILLUSTRATION",
-            title: "Run Wild"
+            title: "Wall Art: Run Wild"
+        },
+        {
+            file: "191204-Animation.mp4",
+            tag: "WORKBOOK",
+            title: "Gif Animation"
+        },
+        {
+            file: "Animation-Banner-01.mp4",
+            tag: "BANNER",
+            title: "Website Graphics Animation"
+        },
+        {
+            file: "People.webp",
+            tag: "CHARACTER",
+            title: "People Design"
+        },
+        {
+            file: "01-WYSIWYG-Ships-02-V01.gif",
+            tag: "WORKBOOK",
+            title: "WYSIWYG: Click or Code"
+        },
+        {
+            file: "191220-Tangram-360x305.gif",
+            tag: "WORKBOOK",
+            title: "Tangram Animation"
         },
         {
             file: "Image-Banner-WM-Studio-App.webp",
@@ -56,24 +76,19 @@ const SITE_CONFIG = {
             title: "Web Studio App Banner"
         },
         {
-            file: "Enterprise_Concept_Anim.mp4",
-            tag: "WORKBOOK",
-            title: "Enterprise Concept Anim"
-        },
-        {
             file: "Image-Gig-Icons.webp",
             tag: "ICON",
             title: "Icons"
         },
         {
-            file: "Image-Banner-RAD-Studio.webp",
-            tag: "BANNER",
-            title: "Website Image"
+            file: "icons-02.png",
+            tag: "ICON",
+            title: "Lineart Icons"
         },
         {
-            file: "People.webp",
-            tag: "CHARACTER",
-            title: "People"
+            file: "Image-Banner-RAD-Studio.webp",
+            tag: "BANNER",
+            title: "Website Graphics"
         },
         {
             file: "Gig-Illustration.webp",
@@ -83,12 +98,22 @@ const SITE_CONFIG = {
         {
             file: "LittleFighter.mp4",
             tag: "WORKBOOK",
-            title: "LittleFighter"
+            title: "Game Character Animation"
         },
         {
             file: "Animatics_Storyboard.webm",
             tag: "STORYBOARD",
             title: "Animatic Storyboard"
+        },
+        {
+            file: "Animatoin-Dashboard-01.mp4",
+            tag: "WORKBOOK",
+            title: "Dashboard Animation"
+        },
+        {
+            file: "Website-V03.png",
+            tag: "WEBSITE",
+            title: "Mobile Website Mockup"
         },
         {
             file: "Mascot-new-gen-yogi.webp",
@@ -103,7 +128,92 @@ const SITE_CONFIG = {
         {
             file: "Cartoon-WrongTool-Cars.webp",
             tag: "CARTOON",
-            title: "Wrong Tool — Cars"
+            title: "Cartoon: Wrong Tool"
+        },
+        {
+            file: "Enterprise_Concept_Anim.mp4",
+            tag: "WORKBOOK",
+            title: "Enterprise Concept Anim"
+        },
+        {
+            file: "00-WYSIWYG-02.gif",
+            tag: "WORKBOOK",
+            title: "00 WYSIWYG 02"
+        },
+        {
+            file: "TurboChargeApp-1024x742-02.gif",
+            tag: "WORKBOOK",
+            title: "TurboChargeApp 1024x742 02"
+        },
+        {
+            file: "02-SeamlessIntegration-V2.gif",
+            tag: "WORKBOOK",
+            title: "02 SeamlessIntegration V2"
+        },
+        {
+            file: "03-OneClickDeploy.gif",
+            tag: "WORKBOOK",
+            title: "03 OneClickDeploy"
+        },
+        {
+            file: "04-OutOfTheBoxSecurity.gif",
+            tag: "WORKBOOK",
+            title: "04 OutOfTheBoxSecurity"
+        },
+        {
+            file: "05-Collaborate-Extend-Reuse.gif",
+            tag: "WORKBOOK",
+            title: "05 Collaborate Extend Reuse"
+        },
+        {
+            file: "12-Waves.gif",
+            tag: "WORKBOOK",
+            title: "12 Waves"
+        },
+        {
+            file: "180816_Healthcues_Animation_NonTransparent.gif",
+            tag: "WORKBOOK",
+            title: "180816 Healthcues Animation NonTransparent"
+        },
+        {
+            file: "191204-Animation-Falling-02.gif",
+            tag: "WORKBOOK",
+            title: "Animation Falling 02"
+        },
+        {
+            file: "200109-Tangram-Cracking-03.gif",
+            tag: "WORKBOOK",
+            title: "Tangram Cracking 03"
+        },
+        {
+            file: "210409-BFS_CaseStudy-V2.gif",
+            tag: "WORKBOOK",
+            title: "BFS CaseStudy V2"
+        },
+        {
+            file: "Circular-Arrows.gif",
+            tag: "WORKBOOK",
+            title: "Circular Arrows"
+        },
+        {
+            file: "g2-Banner-v4-comp.gif",
+            tag: "WORKBOOK",
+            title: "g2 Banner v4 comp"
+        },
+        {
+            file: "Platform-DeployLivePreview.gif",
+            tag: "WORKBOOK",
+            title: "Platform DeployLivePreview"
+        },
+        {
+            file: "SMM.gif",
+            tag: "WORKBOOK",
+            title: "SMM"
+        },
+        {
+            file: "WM-Banner-Anim.gif",
+            tag: "WORKBOOK",
+            title: "WM Banner Anim"
         },
         {
             file: "Apitive-DesignFirst.webp",
@@ -126,6 +236,11 @@ const SITE_CONFIG = {
             title: "Apitive — Powerful Policy Engine"
         },
         {
+            file: "191204-Animation-02.gif",
+            tag: "WORKBOOK",
+            title: "Animation 02"
+        },
+        {
             file: "Apitive-APICallTracing.webp",
             tag: "PRODUCT UI",
             title: "Apitive — API Call Tracing"
@@ -139,6 +254,11 @@ const SITE_CONFIG = {
             file: "Cartoon-WrongTool-Digging.webp",
             tag: "CARTOON",
             title: "Wrong Tool — Digging"
+        },
+        {
+            file: "Kubernetes-for-world-vs-greg.gif",
+            tag: "WORKBOOK",
+            title: "Kubernetes for world vs greg"
         },
         {
             file: "Corridor-We-are-about-V2.webp",
@@ -156,6 +276,11 @@ const SITE_CONFIG = {
             title: "Composability"
         },
         {
+            file: "how-world-deploy-and-greg-02.gif",
+            tag: "WORKBOOK",
+            title: "how world deploy and greg 02"
+        },
+        {
             file: "Character-01.webp",
             tag: "CHARACTER",
             title: "Character Study 01"
@@ -169,6 +294,11 @@ const SITE_CONFIG = {
             file: "full-stack-01.webp",
             tag: "ILLUSTRATION",
             title: "Full Stack 01"
+        },
+        {
+            file: "Kubernetes-for-world-vs-greg-03.gif",
+            tag: "WORKBOOK",
+            title: "Kubernetes for world vs greg 03"
         },
         {
             file: "Character-02.webp",
@@ -206,26 +336,6 @@ const SITE_CONFIG = {
             title: "Prefabs Banner"
         },
         {
-            file: "Image-Banner-Solutions-Enterprises.webp",
-            tag: "BANNER",
-            title: "Solutions — Enterprises Banner"
-        },
-        {
-            file: "Image-Banner-Telecom.webp",
-            tag: "BANNER",
-            title: "Telecom Banner"
-        },
-        {
-            file: "Image-Banner-Training.webp",
-            tag: "BANNER",
-            title: "Training Banner"
-        },
-        {
-            file: "Image-Partner-SalesAndPreSales.webp",
-            tag: "ILLUSTRATION",
-            title: "Partner — Sales & Pre-Sales"
-        },
-        {
             file: "Prefabs-Banner-V01.webp",
             tag: "BANNER",
             title: "Prefabs Banner V01"
@@ -257,23 +367,8 @@ const SITE_CONFIG = {
         },
         {
             file: "Apitive-PersonaBasedWorkflow.webp",
-            tag: "PRODUCT UI",
+            tag: "BANNER",
             title: "Apitive — Persona Based Workflow"
-        },
-        {
-            file: "import-product-identifiers.webp",
-            tag: "PRODUCT UI",
-            title: "Import Product Identifiers"
-        },
-        {
-            file: "how-to-convert-identifiers.webp",
-            tag: "PRODUCT UI",
-            title: "How to Convert Identifiers"
-        },
-        {
-            file: "Batman.webp",
-            tag: "WORKBOOK",
-            title: "Batman"
         },
         {
             file: "DSC_0665.webp",
@@ -336,11 +431,6 @@ const SITE_CONFIG = {
             title: "sony ericsson"
         },
         {
-            file: "WOLVERINE-PAINTING.webp",
-            tag: "WORKBOOK",
-            title: "WOLVERINE PAINTING"
-        },
-        {
             file: "Raditz-The-future-human-01.webp",
             tag: "WORKBOOK",
             title: "Raditz The future human"
@@ -351,11 +441,6 @@ const SITE_CONFIG = {
             title: "Raditz The future human 01"
         },
         {
-            file: "Assassin.webp",
-            tag: "WORKBOOK",
-            title: "Assassin"
-        },
-        {
             file: "Spartan.webp",
             tag: "WORKBOOK",
             title: "Spartan"
@@ -364,12 +449,50 @@ const SITE_CONFIG = {
             file: "Superman.webp",
             tag: "WORKBOOK",
             title: "Superman"
+        },
+        {
+            file: "Image-Partner-SalesAndPreSales.webp",
+            tag: "ILLUSTRATION",
+            title: "Partner — Sales & Pre-Sales"
+        },
+        {
+            file: "Image-Banner-Solutions-Enterprises.webp",
+            tag: "BANNER",
+            title: "Solutions — Enterprises Banner"
+        },
+        {
+            file: "Image-Banner-Telecom.webp",
+            tag: "BANNER",
+            title: "Telecom Banner"
+        },
+        {
+            file: "Image-Banner-Training.webp",
+            tag: "BANNER",
+            title: "Training Banner"
+        },
+        {
+            file: "WOLVERINE-PAINTING.webp",
+            tag: "WORKBOOK",
+            title: "WOLVERINE PAINTING"
+        },
+        {
+            file: "Assassin.webp",
+            tag: "WORKBOOK",
+            title: "Assassin"
+        },
+        {
+            file: "Batman.webp",
+            tag: "WORKBOOK",
+            title: "Batman"
         }
     ],
     workbookPath: "assets/images/workbook/",
 
     // Shown in place of ANY image or animation that fails to load, on every page
     fallbackImage: "assets/images/missing_asset_fallback.png",
+    faviconLight: "assets/images/favicon-light.svg",
+    faviconDark: "assets/images/favicon-dark.svg",
+    faviconNeutral: "assets/images/favicon-neutral.svg",
 
     // Lottie animations: each entry has a file name, a tag label, and a display title
     lottieFiles: [
@@ -782,8 +905,8 @@ const SITE_CONFIG = {
     // Resume career timeline items
     resumeExperience: [
         {
-            timecode: "PRESENT",
-            date: "Apr 2023 - Present",
+            timecode: "LEAD",
+            date: "Apr 2023 - Dec 2026",
             title: "Lead Visual Designer",
             company: "WaveMaker, Inc.",
             category: "saas",
