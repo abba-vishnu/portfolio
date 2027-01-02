@@ -1,0 +1,217 @@
+/* cards.css */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(var(--showcase-video-columns, 3), minmax(0, 1fr));
+    gap: var(--grid-gap);
+    margin-top: 32px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-card);
+}
+
+.card-content {
+    padding: var(--card-padding);
+}
+
+.card h3 {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+a.card-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Card Thumbnails & Play Overlays */
+.thumb-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.thumb-container img,
+.thumb-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.card:hover .thumb-container img,
+.card:hover .thumb-container video {
+    transform: scale(1.04);
+    filter: brightness(0.85);
+}
+
+/* Hover preview: sits over the thumbnail, visible only while playing */
+.thumb-container video.card-preview-video {
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.3s ease, filter 0.3s ease;
+}
+
+.card.is-previewing video.card-preview-video {
+    opacity: 1;
+    filter: none;
+}
+
+.card.is-previewing .play-overlay {
+    opacity: 0;
+}
+
+.play-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    width: 52px;
+    height: 52px;
+    background: rgba(17, 19, 19, 0.85);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform var(--transition-base), background-color var(--transition-base), border-color var(--transition-base);
+    z-index: 2;
+}
+
+.play-overlay svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--text-primary);
+    margin-left: 2px;
+    transition: fill var(--transition-base);
+}
+
+.card:hover .play-overlay {
+    transform: translate(-50%, -50%) scale(1.1);
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.card:hover .play-overlay svg {
+    fill: #111313;
+}
+
+/* True Pinterest Masonry Layout for Workbook */
+.grid:has(.image-card) {
+    display: block;
+    column-count: var(--workbook-masonry-columns, 3);
+    column-gap: var(--grid-gap);
+}
+
+.grid:has(.image-card) .card {
+    break-inside: avoid;
+    margin-bottom: var(--grid-gap);
+    width: 100%;
+}
+
+.thumb-container.image-thumb {
+    height: auto;
+    padding-bottom: 0;
+    aspect-ratio: auto;
+    background: #e8e9e4; /* light neutral — shows while the image loads and behind transparent areas */
+    overflow: hidden;
+}
+
+.thumb-container.image-thumb img,
+.thumb-container.image-thumb video {
+    position: static;
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+.view-all-btn {
+    margin-top: 32px;
+}
+
+a.view-all {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-block;
+    margin-top: 32px;
+}
+
+/* Medium Screens & Laptops */
+@media (max-width: 1199px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+}
+
+/* Mobile & Tablet Screens */
+@media (max-width: 899px) {
+    #work .grid .card:nth-child(n+4),
+    #workbook-grid-container[data-limit] .card:nth-child(n+4),
+    #lottie-grid-container[data-limit] .card:nth-child(n+4) {
+        display: none !important;
+    }
+
+    .grid {
+        grid-template-columns: 1fr; 
+    }
+
+    .grid:has(.image-card) {
+        column-count: 1;
+    }
+}
+
+.lottie-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.lottie-thumb svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Home previews: only complete rows on smaller screens */
+@media (max-width: 899px) {
+    #work .grid, #workbook-grid-container, #lottie-grid-container { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 599px) {
+    #work .grid, #workbook-grid-container, #lottie-grid-container { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+    .grid:has(.image-card) { column-count: 2; }
+
+    #work .card-content, #workbook-grid-container .card-content, #lottie-grid-container .card-content { padding: 12px; }
+
+    #work .card h3, #workbook-grid-container .card h3, #lottie-grid-container .card h3 { font-size: 15px; line-height: 1.35; }
+}

@@ -1,0 +1,3 @@
+*.exe
+preview_config.json
+/logs

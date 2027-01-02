@@ -19,7 +19,16 @@
     <meta name="twitter:image" content="https://abba-vishnu.github.io/portfolio/assets/images/preview.png">
 
     <!-- Shared Modular Stylesheet -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/buttons.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/capabilities.css">
+    <link rel="stylesheet" href="css/toolkit.css">
+    <link rel="stylesheet" href="css/journey.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/lightbox.css">
 
     <!-- Warm up connections to external hosts used below the fold, ahead of time, without blocking anything here -->
     <link rel="preconnect" href="https://img.youtube.com">
@@ -63,7 +72,16 @@
             document.head.appendChild(s);
         })();
     </script>
-    <script src="script.js" defer></script>
+    <script src="js/core.js" defer></script>
+    <script src="js/menu.js" defer></script>
+    <script src="js/hero.js" defer></script>
+    <script src="js/journey.js" defer></script>
+    <script src="js/showcase.js" defer></script>
+    <script src="js/workbook.js" defer></script>
+    <script src="js/lottie.js" defer></script>
+    <script src="js/toolkit.js" defer></script>
+    <script src="js/lightbox.js" defer></script>
+    <script src="js/game-card.js" defer></script>
 </head>
 <body>
     <!-- Menu Bar Header -->
@@ -105,107 +123,12 @@
 
             <!-- WaveMaker Feature Block -->
             <div class="journey-highlight" style="margin-top: 28px; margin-bottom: 0;">
-                <span>Currently: Lead Visual Designer at WaveMaker, Inc.</span>
-                <span>100+ videos delivered &nbsp;·&nbsp; 10+ product lines &nbsp;·&nbsp; Unified visual system</span>
+                <span id="status-line" class="availability">Ex-Lead Visual Designer at WaveMaker • Open to Roles &amp; Freelance</span>
+                <span id="status-details">100+ videos delivered &nbsp;·&nbsp; 10+ product lines &nbsp;·&nbsp; Unified visual system</span>
             </div>
 
-            <div class="grid">
-                <!-- Video 1 -->
-                <div class="card">
-                    <a href="https://youtu.be/lJBK13uBVaA" target="_blank" rel="noopener" class="card-link">
-                        <div class="thumb-container">
-                            <img src="https://img.youtube.com/vi/lJBK13uBVaA/hqdefault.jpg" alt="WaveMaker Design to Code" loading="lazy" decoding="async">
-                            <div class="play-overlay">
-                                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                        </div>
-                        <div class="card-content">
-                            <div class="card-tag">Product Film</div>
-                            <h3>Design to Code</h3>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Video 2 -->
-                <div class="card">
-                    <a href="https://youtu.be/UEyhNRlB-6M" target="_blank" rel="noopener" class="card-link">
-                        <div class="thumb-container">
-                            <img src="https://img.youtube.com/vi/UEyhNRlB-6M/hqdefault.jpg" alt="Agentic App Generation Platform" loading="lazy" decoding="async">
-                            <div class="play-overlay">
-                                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                        </div>
-                        <div class="card-content">
-                            <div class="card-tag">AI Platform</div>
-                            <h3>Agentic App Generation</h3>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Video 3 -->
-                <div class="card">
-                    <a href="https://youtu.be/3A0COvpltP0" target="_blank" rel="noopener" class="card-link">
-                        <div class="thumb-container">
-                            <img src="https://img.youtube.com/vi/3A0COvpltP0/hqdefault.jpg" alt="WaveMaker Suite Overview" loading="lazy" decoding="async">
-                            <div class="play-overlay">
-                                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                        </div>
-                        <div class="card-content">
-                            <div class="card-tag">Suite Overview</div>
-                            <h3>Building Modern Apps</h3>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Video 4 -->
-                <div class="card">
-                    <a href="https://youtu.be/3k5LUZ--Zws" target="_blank" rel="noopener" class="card-link">
-                        <div class="thumb-container">
-                            <img src="https://img.youtube.com/vi/3k5LUZ--Zws/hqdefault.jpg" alt="WaveMaker Studio for React Native" loading="lazy" decoding="async">
-                            <div class="play-overlay">
-                                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                        </div>
-                        <div class="card-content">
-                            <div class="card-tag">React Native</div>
-                            <h3>Studio for Mobile Apps</h3>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Video 5 -->
-                <div class="card">
-                    <a href="https://youtu.be/XH-i9ZNfil8" target="_blank" rel="noopener" class="card-link">
-                        <div class="thumb-container">
-                            <img src="https://img.youtube.com/vi/XH-i9ZNfil8/hqdefault.jpg" alt="WaveMaker for Enterprises" loading="lazy" decoding="async">
-                            <div class="play-overlay">
-                                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                        </div>
-                        <div class="card-content">
-                            <div class="card-tag">Enterprise</div>
-                            <h3>Composable Applications</h3>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Video 6 -->
-                <div class="card">
-                    <a href="https://youtu.be/-r8uLPYdjSE" target="_blank" rel="noopener" class="card-link">
-                        <div class="thumb-container">
-                            <img src="https://img.youtube.com/vi/-r8uLPYdjSE/hqdefault.jpg" alt="WaveMaker Documentation Upgrade" loading="lazy" decoding="async">
-                            <div class="play-overlay">
-                                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                        </div>
-                        <div class="card-content">
-                            <div class="card-tag">Website Update</div>
-                            <h3>Documentation Website</h3>
-                        </div>
-                    </a>
-                </div>
-            </div>
+            <!-- Filled from showcaseVideos in config.js -->
+            <div class="grid" id="vimeo-grid-container" data-limit="6"></div>
 
             <a class="btn view-all-btn" href="showcase/index.html">View all videos &gt;&gt;</a>
         </section>
@@ -248,13 +171,14 @@
                     <p>Five years designing commercial mobile games and assistive communication apps, bringing practical UI and interaction experience into motion design.</p>
                     <div class="card-tag no-margin">Unity3D &nbsp;·&nbsp; C# &nbsp;·&nbsp; AR/VR &nbsp;·&nbsp; Game UI &nbsp;·&nbsp; AAC app design</div>
 					
-					<a href="https://abba-vishnu.github.io/chrono_thread" 
-					   target="_blank" 
-					   rel="noopener noreferrer" 
-					   class="btn game-launch-btn">
-					   Play Chrono-Thread >>
-					</a>
 				</div>
+
+                <div class="capability-card game-card">
+                    <canvas class="game-preview" width="480" height="270" role="img" aria-label="Animated illustration of Chrono-Thread: a thread flying through gaps in pink walls"></canvas>
+                    <h3>Play Chrono-Thread</h3>
+                    <p>A small arcade game I made. Plays in your browser.</p>
+                    <a class="btn game-launch-btn" href="https://abba-vishnu.github.io/chrono_thread" target="_blank" rel="noopener noreferrer">&#9654; Play now</a>
+                </div>
 
             </div>
         </section>

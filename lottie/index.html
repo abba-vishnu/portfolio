@@ -7,13 +7,21 @@
     <meta name="description" content="Lottie animation experiments by Abba Vishnu.">
 
     <!-- Shared Modular Stylesheet -->
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/buttons.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/hero.css">
+    <link rel="stylesheet" href="../css/cards.css">
+    <link rel="stylesheet" href="../css/footer.css">
 
     <!-- Order matters: config, then the Lottie player, then the main script -->
     <script src="../config.js"></script>
     <!-- Lottie player: its URL lives in SITE_CONFIG.lottiePlayerSrc (config.js), so it only changes in one place -->
     <script>document.write('<script src="' + SITE_CONFIG.lottiePlayerSrc + '"><\/script>');</script>
-    <script src="../script.js" defer></script>
+    <script src="../js/core.js" defer></script>
+    <script src="../js/menu.js" defer></script>
+    <script src="../js/hero.js" defer></script>
+    <script src="../js/lottie.js" defer></script>
 </head>
 <body>
     <!-- Menu Bar Header -->

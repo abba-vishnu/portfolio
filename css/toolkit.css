@@ -1,0 +1,74 @@
+/* toolkit.css */
+
+.toolkit-section {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    margin-top: 32px;
+}
+
+.toolkit-row-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+    margin-top: 24px;
+}
+
+.toolkit-row-label:first-child {
+    margin-top: 0;
+}
+
+.toolkit-track-wrapper {
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    cursor: grab;
+    padding: 6px 0 16px 0;
+    margin-bottom: 12px;
+}
+
+.toolkit-track-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+.toolkit-track-wrapper:active {
+    cursor: grabbing;
+}
+
+.toolkit-track {
+    display: inline-flex;
+    gap: 16px;
+    will-change: transform;
+}
+
+.toolkit-badge {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 14px 22px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    flex-shrink: 0;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.toolkit-badge svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.toolkit-badge:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}

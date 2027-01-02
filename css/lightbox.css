@@ -1,0 +1,61 @@
+/* lightbox.css */
+
+.image-card img, 
+.image-card video, 
+.thumb-container.image-thumb img, 
+.thumb-container.image-thumb video, 
+.workbook-item img,
+.js-lightbox {
+    cursor: zoom-in;
+}
+
+.lightbox-modal {
+    display: none;
+    position: fixed;
+    z-index: var(--z-lightbox);
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(17, 19, 19, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+    cursor: zoom-out;
+}
+
+.lightbox-modal.active {
+    display: flex;
+}
+
+.lightbox-modal img,
+.lightbox-modal video {
+    max-width: 92%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.8);
+    cursor: default;
+    transition: transform var(--transition-fast);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 28px;
+    color: var(--text-primary);
+    font-size: 40px;
+    font-weight: 300;
+    cursor: pointer;
+    line-height: 1;
+    user-select: none;
+    transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.lightbox-close:hover {
+    color: var(--accent);
+    transform: scale(1.1);
+}

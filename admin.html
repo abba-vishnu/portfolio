@@ -37,6 +37,12 @@ h3 { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
 .btn:hover { border-color: var(--accent); color: var(--accent); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #111313; font-weight: 600; }
 .btn.primary:hover { background: #e4ff95; color: #111313; }
+#btn-connect::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--danger); }
+#btn-connect.connected, #btn-connect.connected:hover { color: var(--accent); border-color: var(--accent); }
+#btn-connect.connected::before { background: var(--accent); }
+.helper-btn::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--danger); }
+.helper-btn.helper-on::before { background: var(--accent); }
+#preview-failures { border: 1px solid var(--danger); border-radius: 6px; padding: 10px 14px; margin: 10px 0; font-size: 13px; overflow-wrap: anywhere; }
 .btn.quiet { opacity: .5; }
 .btn.danger:hover { border-color: var(--danger); color: var(--danger); }
 .btn.sm { padding: 4px 9px; font-size: 13px; }
@@ -106,7 +112,6 @@ details > .fields, details > div { margin-top: 14px; }
 .tile.drop-after::before { right: -7px; }
 .ghost { position: fixed; top: -100px; left: 0; background: var(--accent); color: #111313; font-weight: 600; font-size: 13px; padding: 8px 14px; border-radius: 6px; }
 .tile { user-select: none; }
-.tile:has(.pick:checked) { border-color: var(--accent); background: rgba(214,250,116,.09); }
 .empty { color: var(--muted); font-size: 14px; padding: 8px 0; grid-column: 1 / -1; }
 .editor { position: sticky; top: calc(var(--bar-h) + 12px); max-height: calc(100vh - var(--bar-h) - 24px); overflow-y: auto; display: grid; gap: 12px; background: var(--field); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
 .editor .head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
@@ -151,6 +156,18 @@ details > .fields, details > div { margin-top: 14px; }
     #toasts { bottom: 62px; }
     .editor { padding-bottom: 62px; }
 }
+.tile { position: relative; }
+.tile:has(.feature.on) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.tile:has(.pick:checked) { border: 1px dashed #fff; box-shadow: none; }
+.tile.tile.tile.active { border: 1px solid #fff; box-shadow: 0 0 0 1px #fff; }
+.tile .feature { position: absolute; top: 16px; right: 16px; z-index: 3; height: 22px; padding: 0 10px; border-radius: 999px; font-family: inherit; font-size: 11px; font-weight: 600; line-height: 20px; white-space: nowrap; cursor: pointer; background: rgba(17,19,19,.85); color: var(--accent); border: 1px solid var(--accent); transition: opacity .2s ease; }
+.tile .feature.on { background: var(--accent); color: #111313; }
+.tile .feature.auto { border-style: dashed; }
+.tile .feature.noslot { color: #c9cece; border-color: #6a7070; }
+.tile .feature.off, .tile .feature.full { opacity: 0; }
+.tile:hover .feature, .tile .feature:focus-visible { opacity: 1; }
+.tile .feature.full { color: #a9b0b0; border-color: #4a5050; cursor: not-allowed; }
+@media (hover: none) { .tile .feature.off { opacity: 1; } }
 </style>
 </head>
 <body>
@@ -163,7 +180,6 @@ details > .fields, details > div { margin-top: 14px; }
         <span class="dirty" id="dirty" hidden>· Unsaved changes</span>
     </div>
     <div class="bar-actions">
-        <button class="btn" id="btn-reconnect" hidden></button>
         <button class="btn" id="btn-connect">Connect site folder</button>
         <button class="btn" id="btn-preview">Preview site ↗</button>
         <button class="btn" id="btn-open">Open config.js</button>
@@ -185,6 +201,12 @@ details > .fields, details > div { margin-top: 14px; }
             <div class="fields" id="form-profile"></div>
         </section>
         <section class="panel">
+            <h2>Home page status</h2>
+            <p class="hint">The highlighted box under the Showcase heading on the home page.</p>
+            <div class="fields" id="form-status"></div>
+            <div class="fields" style="margin-top: 14px;"><label class="check"><input type="checkbox" data-bool-path="openToWork"> Show the pulsing "available" dot</label></div>
+        </section>
+        <section class="panel">
             <h2>Links</h2>
             <p class="hint">Social profiles and the resume files the buttons point to.</p>
             <div class="fields" id="form-links"></div>
@@ -192,6 +214,7 @@ details > .fields, details > div { margin-top: 14px; }
     </div>
 
     <div class="view" data-view="home">
+        <section class="panel"><h2>Home page grid</h2><p class="hint">Applies to videos, Workbook and Lottie. Your picks fill columns × rows. Phones show 3.</p><div class="fields"><label class="f">Columns<input type="number" min="1" max="8" step="1" data-number-path="homeColumns"></label><label class="f">Rows<input type="number" min="1" max="8" step="1" data-number-path="homeRows"></label></div></section>
         <section class="panel">
             <h2>Hero banner</h2>
             <p class="hint">The full-width video that autoplays at the top of the home page.</p>
@@ -225,15 +248,15 @@ details > .fields, details > div { margin-top: 14px; }
     <div class="view" data-view="workbook">
         <section class="panel">
             <h2>Workbook</h2>
-            <p class="hint">Images, .webm and .mp4. Click an item to edit it; tick several to change them together. Items marked HOME are in the home page preview (phones show only the first 3). Removing keeps the file in the folder.</p>
+            <p class="hint">Images, .webm and .mp4. Click an item to edit it; tick several to change them together. Click the Home badge to add or remove. Items marked Home are in the home page preview (phones show only the first 3). Removing keeps the file in the folder.</p>
+            <div class="fields"><label class="f">Page columns
+                    <input type="number" min="1" max="8" step="1" data-number-path="workbookMasonryColumns">
+                        
+                    </label></div>
             <div id="col-workbookImages"></div>
             <details>
                 <summary>Display and folder settings</summary>
                 <div class="fields">
-                    <label class="f">Masonry columns
-                        <input type="number" min="1" max="8" step="1" data-number-path="workbookMasonryColumns">
-                        <small>Takes effect only if style.css reads this setting. A fixed column-count there overrides it.</small>
-                    </label>
                     <label class="check"><input type="checkbox" data-bool-path="workbookShowTitles"> Show titles on the workbook page</label>
                     <label class="check"><input type="checkbox" data-bool-path="workbookShowTags"> Show tags on the workbook page</label>
                 </div>
@@ -245,7 +268,9 @@ details > .fields, details > div { margin-top: 14px; }
     <div class="view" data-view="lottie">
         <section class="panel">
             <h2>Lottie animations</h2>
-            <p class="hint">.json animations. Items marked HOME are in the home page preview (phones show only the first 3). Removing keeps the file in the folder.</p>
+            <p class="hint">.json animations. Click the Home badge to add or remove. Items marked Home are in the home page preview (phones show only the first 3). Removing keeps the file in the folder.</p>
+            <div class="fields"><label class="f">Page columns
+                    <input type="number" min="1" max="8" step="1" data-number-path="lottieColumns"></label></div>
             <div id="col-lottieFiles"></div>
             <details>
                 <summary>Folder and player settings</summary>
@@ -257,15 +282,21 @@ details > .fields, details > div { margin-top: 14px; }
     <div class="view" data-view="showcase">
         <section class="panel">
             <h2>Showcase videos</h2>
-            <p class="hint">YouTube and Vimeo videos in the showcase grid. <strong>The 6 videos on the home page are written into index.html, so changes here don't affect them.</strong></p>
+            <p class="hint">YouTube and Vimeo videos in the showcase grid. Click the Home badge to add or remove a video.</p>
+            <div class="row">
+                <button class="btn helper-btn" id="btn-generate-previews">Create missing previews</button>
+                <button class="btn helper-btn" id="btn-redo-previews">Recreate all previews</button>
+                <span class="note" id="helper-note">Checking preview helper…</span>
+            </div>
+            <div id="preview-failures" hidden></div>
+            <div class="fields"><label class="f">Page columns
+                    <input type="number" min="1" max="8" step="1" data-number-path="showcaseVideoColumns">
+                        
+                    </label></div>
             <div id="col-showcaseVideos"></div>
             <details>
                 <summary>Display and numbering</summary>
                 <div class="fields">
-                    <label class="f">Showcase columns
-                        <input type="number" min="1" max="8" step="1" data-number-path="showcaseVideoColumns">
-                        <small>Desktop column count.</small>
-                    </label>
                     <label class="check"><input type="checkbox" id="auto-renumber" checked> Keep tag numbers in order</label>
                     <div><button class="btn sm" id="btn-renumber">Renumber now</button></div>
                 </div>
@@ -294,12 +325,18 @@ const DEFAULTS = {
     name: "", title: "", location: "", email: "", phone: "", phoneRaw: "",
     heroTagline: "",
     footerText: "Visual design, in motion.",
+    statusLine: "",
+    statusDetails: "",
+    openToWork: false,
     resumeFile: "assets/Resume.docx",
     socials: { linkedin: "", vimeo: "" },
     heroVideo: { platform: "vimeo", id: "" },
     heroPoster: "assets/images/home/hero_poster.png",
-    workbookMasonryColumns: 4,
-    showcaseVideoColumns: 5,
+    workbookMasonryColumns: 3,
+    showcaseVideoColumns: 3,
+    lottieColumns: 3,
+    homeColumns: 3,
+    homeRows: 2,
     workbookShowTitles: false,
     workbookShowTags: false,
     workbookImages: [],
@@ -328,6 +365,8 @@ const titleFrom = n => n.replace(/\.[^.]+$/, "").replace(/^\d{4,8}(-\d{1,6})?-/,
 let dirHandle = null;       // connected project folder
 let savedHandle = null;     // remembered from a previous visit, needs re-permission
 const vimeoCache = new Map();   // id -> oEmbed json | null
+const pendingPreviewKeys = new Set(); // newly added or changed videos, generated on Save
+const PREVIEW_HELPER_URL = "http://127.0.0.1:8765";
 
 function normalize(obj) {
     const o = structuredClone(obj || {});
@@ -342,7 +381,31 @@ function normalize(obj) {
     // Older configs may list plain file names
     out.workbookImages = out.workbookImages.map(e => typeof e === "string" ? { file: e, tag: "WORKBOOK", title: titleFrom(e) } : e);
     out.lottieFiles = out.lottieFiles.map(e => typeof e === "string" ? { file: e, tag: "LOTTIE", title: e.replace(/\.json$/i, "") } : e);
+    // First run only: feature what the home page shows today
+    const oldHomeVideos = ["lJBK13uBVaA", "UEyhNRlB-6M", "3A0COvpltP0", "3k5LUZ--Zws", "XH-i9ZNfil8", "-r8uLPYdjSE"];
+    for (const k of ["showcaseVideos", "workbookImages", "lottieFiles"]) {
+        if (out[k].some(e => "featured" in e)) continue;
+        out[k].forEach((e, i) => e.featured = k === "showcaseVideos" ? oldHomeVideos.includes(e.id) : i < 6);
+    }
     return out;
+}
+
+// One badge per tile: shows the state and toggles it
+function homeBadge(e, onHome, list) {
+    const slots = (parseInt(cfg.homeColumns, 10) || 3) * (parseInt(cfg.homeRows, 10) || 2);
+    const [state, label, hint] =
+        e.featured && onHome.has(e) ? ["on", "Home", "Click to remove from home"]
+        : e.featured ? ["noslot", "No slot", "Over the home limit. Click to remove"]
+        : onHome.has(e) ? ["auto", "Auto", "Filling a spare slot. Click to keep it on home"]
+        : list.filter(x => x.featured).length >= slots ? ["full", "Home full", "Remove one from home first"]
+        : ["off", "+ Home", "Click to add to home"];
+    return `<button type="button" class="feature ${state}" title="${hint}" aria-pressed="${!!e.featured}" ${state === "full" ? "aria-disabled=\"true\"" : ""}>${label}</button>`;
+}
+
+// Same rule as script.js: featured first, then the rest from the top
+function homeSet(list) {
+    const slots = (parseInt(cfg.homeColumns, 10) || 3) * (parseInt(cfg.homeRows, 10) || 2);
+    return new Set([...list.filter(e => e.featured), ...list.filter(e => !e.featured)].slice(0, slots));
 }
 
 let cfg = normalize(typeof SITE_CONFIG !== "undefined" ? SITE_CONFIG : {});
@@ -350,6 +413,7 @@ function serialize() {
     let s = JSON.stringify(cfg, null, 4).replace(/^(\s*)"([A-Za-z_$][\w$]*)":/gm, "$1$2:");
     const notes = {
         footerText: "// Footer tagline (shown after \"\u00a9 year Name \u2022\" on every page; edit from admin.html)",
+        statusLine: "// Home page status box (edit from admin.html > Profile)",
         resumeFile: "// Target resume file name",
         socials: "// Social links",
         heroVideo: "// Hero banner video (plays full-width at the top of the home page)",
@@ -429,6 +493,10 @@ const FORMS = {
         ["name", "Name"], ["title", "Title"], ["location", "Location"], ["email", "Email", "email"],
         ["phone", "Phone"], ["footerText", "Footer text"], ["heroTagline", "Hero tagline", "textarea"]
     ],
+    "#form-status": [
+        ["statusLine", "Status line", "text", "Leave empty to hide it."],
+        ["statusDetails", "Highlights", "text", "Shown beside the status. Leave empty to hide it."]
+    ],
     "#form-links": [
         ["socials.linkedin", "LinkedIn URL"], ["socials.vimeo", "Vimeo showcase URL"],
         ["resumePdf", "PDF resume file path"], ["resumeDocx", "DOCX resume file path"]
@@ -474,7 +542,7 @@ function refreshForms() {
     $$("[data-bool-path]").forEach(el => { el.checked = getPath(cfg, el.dataset.boolPath) === true; });
     $$("[data-number-path]").forEach(el => {
         const value = Number(getPath(cfg, el.dataset.numberPath));
-        el.value = Number.isFinite(value) && value > 0 ? String(value) : "4";
+        el.value = Number.isFinite(value) && value > 0 ? String(value) : String(DEFAULTS[el.dataset.numberPath] || 3);
     });
 }
 const dial = p => { const d = String(p ?? "").replace(/[^\d]/g, ""); return d ? "+" + d : ""; };
@@ -493,16 +561,6 @@ async function dirFor(path, create) {
         d = await d.getDirectoryHandle(part, { create });
     }
     return d;
-}
-async function existsInFolder(path, name) {
-    if (!dirHandle) return false;
-    try { await (await dirFor(path, false)).getFileHandle(name); return true; } catch { return false; }
-}
-async function writeFileTo(path, name, file) {
-    const fh = await (await dirFor(path, true)).getFileHandle(name, { create: true });
-    const w = await fh.createWritable();
-    await w.write(file);
-    await w.close();
 }
 const workbookDir = create => dirFor(cfg.workbookPath, create);
 const lottieDir = create => dirFor(cfg.lottiePath, create);
@@ -552,13 +610,6 @@ async function vimeoMeta(id) {
     vimeoCache.set(id, m);
     return m;
 }
-async function youtubeTitle(id) {
-    try {
-        const r = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent("https://www.youtube.com/watch?v=" + id)}`);
-        if (r.ok) return (await r.json()).title || "";
-    } catch {}
-    return "";
-}
 
 async function youtubeTitle(id) {
     try {
@@ -575,6 +626,100 @@ function setThumb(el, v) {
     if (v.platform === "youtube" && v.id) show(`https://img.youtube.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg`);
     else if (v.platform === "vimeo" && v.id) vimeoMeta(v.id).then(m => { if (m?.thumbnail_url && el.dataset.key === key) show(m.thumbnail_url); });
 }
+function videoKey(video) { return `${video.platform}:${video.id}`; }
+
+async function requestPreviewGeneration(videos, overwrite) {
+    if (!videos.length) return { results: [] };
+    const response = await fetch(`${PREVIEW_HELPER_URL}/generate`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ overwrite, videos: videos.map(v => ({ platform: v.platform, id: String(v.id) })) })
+    });
+    if (!response.ok) throw new Error(`Preview helper returned HTTP ${response.status}.`);
+    const data = await response.json();
+    if (!Array.isArray(data.results)) throw new Error(data.error || "Unexpected response from preview helper.");
+    return data;
+}
+
+async function generatePreviewsFor(entries, { saveAfter = false, quiet = false, overwrite = false } = {}) {
+    if (generating) { toast("Previews are already being generated.", "warn"); return false; }
+    const unique = [...new Map(entries.filter(v => v && v.platform && v.id).map(v => [videoKey(v), v])).values()];
+    if (!unique.length) {
+        if (!quiet) toast("There are no videos waiting for previews.");
+        return true;
+    }
+    const button = $(overwrite ? "#btn-redo-previews" : "#btn-generate-previews");
+    const oldLabel = button.textContent;
+    const buttons = $$(".helper-btn");
+    const failures = [];
+    let pathsChanged = false;
+    generating = true;
+    buttons.forEach(b => b.disabled = true);
+    $("#preview-failures").hidden = true;
+    try {
+        // One request per video, so a long batch can't time out in the browser.
+        const data = { results: [] };
+        for (const [i, v] of unique.entries()) {
+            button.textContent = `Generating ${i + 1} of ${unique.length}…`;
+            data.results.push(...(await requestPreviewGeneration([v], overwrite)).results);
+        }
+        let made = 0, failed = 0, skipped = 0;
+        for (const result of data.results) {
+            const video = cfg.showcaseVideos.find(v => v.platform === result.platform && String(v.id) === String(result.id));
+            if (result.preview && video) {
+                if (video.preview !== result.preview) pathsChanged = true;
+                video.preview = result.preview;
+                pendingPreviewKeys.delete(videoKey(video));
+                if (result.status === "created") made++;
+                else skipped++;
+            } else if (result.error) {
+                failed++;
+                failures.push(`${video?.title || result.id}: ${result.error}`);
+            }
+        }
+        changed();
+        if (!quiet) {
+            const parts = [];
+            if (made) parts.push(`${made} created`);
+            if (skipped) parts.push(`${skipped} already existed`);
+            if (failed) parts.push(`${failed} failed`);
+            toast(parts.join(" · ") || "No previews were generated.", failed ? "warn" : "");
+        }
+        if (saveAfter && pathsChanged) await save();
+        return failed === 0;
+    } catch (error) {
+        if (!quiet) toast(`Couldn't reach the local preview helper. Start start_preview_helper.bat first. ${error.message}`, "error");
+        return false;
+    } finally {
+        generating = false;
+        buttons.forEach(b => b.disabled = false);
+        button.textContent = oldLabel;
+        showFailures(failures);
+    }
+}
+
+let generating = false;
+
+function showFailures(list) {
+    const box = $("#preview-failures");
+    box.hidden = !list.length;
+    box.replaceChildren(...list.map(text => Object.assign(document.createElement("div"), { textContent: text })));
+}
+
+async function checkHelper() {
+    let on = false;
+    try { on = (await fetch(`${PREVIEW_HELPER_URL}/health`)).ok; } catch {}
+    $$(".helper-btn").forEach(b => b.classList.toggle("helper-on", on));
+    $("#helper-note").textContent = on ? "Preview helper is running." : "Preview helper is not running. Start start_preview_helper.bat.";
+}
+
+async function generateMissingPreviews(overwrite) {
+    // All YouTube videos: without overwrite, the helper keeps existing files and creates only the missing ones.
+    const videos = cfg.showcaseVideos.filter(v => v.platform === "youtube");
+    if (!videos.length) { toast("There are no YouTube videos in the Showcase."); return; }
+    await generatePreviewsFor(videos, { saveAfter: true, overwrite });
+}
+
 function renumberTags() {
     cfg.showcaseVideos.forEach((v, i) => {
         if (/^\s*\d+\s*\//.test(v.tag || "")) v.tag = v.tag.replace(/^\s*\d+\s*\/\s*/, `${pad(i + 1)} / `);
@@ -586,20 +731,20 @@ const maybeRenumber = () => { if ($("#auto-renumber").checked) renumberTags(); }
 const NUM = /^\s*\d+\s*\/\s*/;
 const COLLECTIONS = {
     workbookImages: {
-        noun: "item", defaultTag: "WORKBOOK", home: 6, pathKey: "workbookPath",
+        noun: "item", defaultTag: "WORKBOOK", home: true, pathKey: "workbookPath",
         accept: "image/*,video/webm,video/mp4,.webm,.mp4",
         ok: f => f.type.startsWith("image/") || /\.(webm|mp4)$/i.test(f.name),
         drop: "Drop images or videos here, or click to choose",
         namePlaceholder: "Or add a file already in the folder, e.g. sketch_07.jpg"
     },
     lottieFiles: {
-        noun: "animation", defaultTag: "LOTTIE", home: 6, pathKey: "lottiePath",
+        noun: "animation", defaultTag: "LOTTIE", home: true, pathKey: "lottiePath",
         accept: ".json,application/json",
         ok: f => /\.json$/i.test(f.name),
         drop: "Drop .json files here, or click to choose",
         namePlaceholder: "Or add a file already in the folder, e.g. Loader.json"
     },
-    showcaseVideos: { noun: "video", videos: true }
+    showcaseVideos: { noun: "video", videos: true, home: true }
 };
 for (const [key, c] of Object.entries(COLLECTIONS)) {
     Object.assign(c, { key, active: null, picked: new Set(), search: "", tag: "", showTech: false, pending: new Map() });
@@ -607,9 +752,10 @@ for (const [key, c] of Object.entries(COLLECTIONS)) {
 
 const tagLabel = (c, e) => String(e.tag || "").replace(c.videos ? NUM : /^$/, "").trim();
 const labelsOf = c => [...new Set(cfg[c.key].map(e => tagLabel(c, e)).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-const isFiltered = c => !!(c.search.trim() || c.tag);
+const isFiltered = c => !!(c.search.trim() || c.tag || c.homeOnly);
 function matches(c, e) {
     if (c.tag && tagLabel(c, e) !== c.tag) return false;
+    if (c.homeOnly && !e.featured && !homeSet(cfg[c.key]).has(e)) return false;
     const q = c.search.trim().toLowerCase();
     return !q || [e.title, e.tag, e.file, e.id].some(s => String(s || "").toLowerCase().includes(q));
 }
@@ -713,9 +859,11 @@ function buildCollection(c) {
         <div class="row">
             <input type="search" data-search placeholder="Search by title, tag or name" aria-label="Search">
             <select data-tagfilter aria-label="Filter by tag"></select>
+            <button class="btn sm" data-homeonly aria-pressed="false">Home only</button>
             <button class="btn sm" data-do="select-all">Select all shown</button>
             <button class="btn sm" data-do="shuffle">🔀 Randomize order</button>
         </div>
+        <p class="note" data-slots></p>
         <div class="row bulk" hidden>
             <strong data-picked></strong>
             <input type="text" data-bulk-tag list="tags-${c.key}" placeholder="New tag" aria-label="New tag for selected">
@@ -734,6 +882,12 @@ function buildCollection(c) {
 
     const input = $("[data-add-input]", root);
     input.onkeydown = e => { if (e.key === "Enter") addByInput(c); };
+    $("[data-homeonly]", root).onclick = e => {
+        c.homeOnly = !c.homeOnly;
+        e.currentTarget.setAttribute("aria-pressed", c.homeOnly);
+        e.currentTarget.classList.toggle("primary", c.homeOnly);
+        renderGrid(c);
+    };
     $("[data-search]", root).oninput = e => { c.search = e.target.value; renderGrid(c); };
     $("[data-tagfilter]", root).onchange = e => { c.tag = e.target.value; renderGrid(c); };
 
@@ -748,6 +902,16 @@ function buildCollection(c) {
     }
 
     root.addEventListener("click", e => {
+        const star = e.target.closest(".feature");
+        if (star) {
+            const item = cfg[c.key][+star.closest(".tile").dataset.idx];
+            if (star.classList.contains("full")) return toast("Home is full. Remove one first.", "warn");
+            item.featured = !item.featured;
+            renderGrid(c);
+            renderEditor(c);
+            changed();
+            return;
+        }
         const act = e.target.closest("[data-do]")?.dataset.do;
         if (act) { collectionAction(c, act); return; }
         const tile = e.target.closest(".tile");
@@ -793,6 +957,7 @@ function renderGrid(c) {
     dropMedia(grid);
     grid.innerHTML = "";
     let shown = 0;
+    const onHome = homeSet(list);
     list.forEach((e, i) => {
         if (!matches(c, e)) return;
         shown++;
@@ -803,7 +968,7 @@ function renderGrid(c) {
         tile.draggable = !isFiltered(c);
         tile.innerHTML = `
             <input type="checkbox" class="pick" aria-label="Select ${esc(e.title || e.file || e.id)}" ${c.picked.has(e) ? "checked" : ""}>
-            ${c.home && i < c.home ? '<span class="badge">HOME</span>' : ""}
+            ${homeBadge(e, onHome, list)}
             <div class="thumb"></div>
             <div class="info">${caption(c, e)}</div>`;
         grid.appendChild(tile);
@@ -813,6 +978,9 @@ function renderGrid(c) {
     $("[data-count]", root).textContent = isFiltered(c)
         ? `Showing ${shown} of ${list.length}. Clear the filter to drag and reorder.`
         : `${list.length} ${c.noun}${list.length === 1 ? "" : "s"}. Drag to reorder. Tick, Ctrl/⌘-click or Shift-click to select several, then drag any one of them.`;
+    const slots = (parseInt(cfg.homeColumns, 10) || 3) * (parseInt(cfg.homeRows, 10) || 2);
+    const picked = list.filter(e => e.featured).length;
+    $("[data-slots]", root).textContent = `${Math.min(picked, slots)} of ${slots} home slots picked` + (picked > slots ? `, ${picked - slots} over the limit` : "");
     syncBulk(c);
     renderTabs();
 }
@@ -842,7 +1010,7 @@ function renderEditor(c) {
     if (i < 0) { c.active = null; box.innerHTML = ""; return; }
     const field = (name, label, extra = "") => `<label class="f">${label}<input type="text" data-field="${name}" value="${esc(e[name])}" ${extra}></label>`;
     box.innerHTML = `
-        <div class="head"><span>${i + 1} of ${list.length}${c.home && i < c.home ? " · on home page" : ""}</span><button class="btn sm" data-do="close">Close</button></div>
+        <div class="head"><span>${i + 1} of ${list.length}${homeSet(list).has(e) ? " · on home page" : ""}</span><button class="btn sm" data-do="close">Close</button></div>
         <div class="thumb"></div>
         ${field("title", "Title")}
         ${c.videos
@@ -861,6 +1029,7 @@ function renderEditor(c) {
             <button class="btn sm" data-do="earlier" ${i === 0 ? "disabled" : ""}>← Earlier</button>
             <button class="btn sm" data-do="later" ${i === list.length - 1 ? "disabled" : ""}>Later →</button>
         </div>
+        ${c.videos && e.platform === "youtube" ? '<button class="btn sm" data-do="redo">Recreate preview</button>' : ""}
         <button class="btn danger" data-do="remove">Remove from list</button>`;
     mountThumb(c, e, $(".thumb", box));
 
@@ -873,6 +1042,7 @@ function renderEditor(c) {
         el.oninput = () => {
             const wasAuto = c.videos && (f === "id" || f === "platform") && e.link === autoLink(e);
             e[f] = el.value;
+            if (c.videos && (f === "id" || f === "platform")) e.preview = "";
             if (wasAuto) { e.link = autoLink(e); $('[data-field="link"]', box).value = e.link; }
             const tile = $(`.tile[data-idx="${list.indexOf(e)}"]`, root);
             if (tile) $(".info", tile).innerHTML = caption(c, e);
@@ -881,7 +1051,10 @@ function renderEditor(c) {
         el.onchange = () => {
             if (f === "tag" || f === "title") { e[f] = el.value.trim(); el.value = e[f]; changed(); }
             if (f === "tag") renderGrid(c);
-            if (f === "id" || f === "platform") { renderGrid(c); renderEditor(c); }
+            if (f === "id" || f === "platform") {
+                if (c.videos && e.id && /^[\w-]+$/.test(String(e.id))) pendingPreviewKeys.add(videoKey(e));
+                renderGrid(c); renderEditor(c);
+            }
         };
     });
 }
@@ -907,6 +1080,7 @@ function collectionAction(c, act) {
     };
     switch (act) {
         case "add": addByInput(c); break;
+        case "redo": generatePreviewsFor([e], { saveAfter: true, overwrite: true }); break;
         case "shuffle": {
             if (list.length < 2) return;
             const before = [...list];
@@ -990,6 +1164,10 @@ const newEntry = (c, name) => ({ file: name, tag: c.defaultTag, title: titleFrom
 
 function reveal(c, item) {
     c.search = ""; c.tag = "";
+    c.homeOnly = false;
+    const homeBtn = $("[data-homeonly]", $("#col-" + c.key));
+    homeBtn.setAttribute("aria-pressed", "false");
+    homeBtn.classList.remove("primary");
     $("[data-search]", $("#col-" + c.key)).value = "";
     c.active = item;
     renderGrid(c); renderEditor(c);
@@ -1044,6 +1222,7 @@ async function addVideo(c, input) {
     const video = { platform: parsed.platform, id: parsed.id, tag: `${pad($("#auto-renumber").checked ? 1 : cfg.showcaseVideos.length + 1)} / ${label}`, title, link: "" };
     video.link = autoLink(video);
     cfg.showcaseVideos.unshift(video);
+    pendingPreviewKeys.add(videoKey(video));
     input.value = "";
     maybeRenumber(); changed(); reveal(c, video);
     if (!title) {
@@ -1195,6 +1374,9 @@ function waitingFiles() {
 }
 function updateStatus() {
     $("#dot").classList.toggle("on", !!dirHandle);
+    $("#btn-connect").classList.toggle("connected", !!dirHandle);
+    $("#btn-connect").textContent = dirHandle ? `Connected: ${dirHandle.name}`
+        : savedHandle ? `Reconnect: ${savedHandle.name}` : "Connect site folder";
     $("#status-text").textContent = dirHandle ? `Connected to “${dirHandle.name}”` : "Not connected. Save downloads config.js.";
     const n = waitingFiles().length;
     $("#btn-pending").hidden = n === 0;
@@ -1254,20 +1436,33 @@ async function loadFromFolder() {
 
 async function connect() {
     let handle;
-    try { handle = await window.showDirectoryPicker({ mode: "readwrite" }); }
+    try { handle = await window.showDirectoryPicker({ id: "site-folder", mode: "readwrite",
+        ...((dirHandle || savedHandle) && { startIn: dirHandle || savedHandle }) }); }
     catch (e) { if (e.name !== "AbortError") toast(e.message, "error"); return; }
     dirHandle = handle;
     try { await kv.set("dir", dirHandle); } catch {}
-    $("#btn-reconnect").hidden = true;
     await loadFromFolder();
 }
 async function reconnect() {
     try {
-        if ((await savedHandle.requestPermission({ mode: "readwrite" })) !== "granted") { toast("Permission was not granted.", "warn"); return; }
+        if ((await savedHandle.requestPermission({ mode: "readwrite" })) !== "granted") { savedHandle = null; updateStatus(); toast("Permission was not granted.", "warn"); return; }
         dirHandle = savedHandle;
-        $("#btn-reconnect").hidden = true;
         await loadFromFolder();
-    } catch (e) { toast(e.message, "error"); }
+    } catch (e) { if (!dirHandle) { savedHandle = null; updateStatus(); } toast(e.message, "error"); }
+}
+
+// Copies the current config.js into backups/ before it is overwritten.
+async function backupConfig(newText) {
+    let old;
+    try { old = await (await (await dirHandle.getFileHandle("config.js")).getFile()).text(); }
+    catch (e) { if (e.name === "NotFoundError") return; throw e; }
+    if (old === newText) return;
+    const now = new Date();
+    const stamp = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 23).replace(/[:.]/g, "-");
+    const dir = await dirHandle.getDirectoryHandle("backups", { create: true });
+    const w = await (await dir.getFileHandle(`config-${stamp}.js`, { create: true })).createWritable();
+    await w.write(old);
+    await w.close();
 }
 
 async function save() {
@@ -1279,9 +1474,12 @@ async function save() {
         return;
     }
     if (!String(cfg.heroVideo.id ?? "").trim()) toast("No hero video set, so the home page banner will be blank.", "warn");
+    const pending = cfg.showcaseVideos.filter(v => pendingPreviewKeys.has(videoKey(v)) && !v.preview);
+    if (pending.length) await generatePreviewsFor(pending, { quiet: false });
     const text = serialize();
     if (dirHandle) {
         try {
+            await backupConfig(text);
             const fh = await dirHandle.getFileHandle("config.js", { create: true });
             const w = await fh.createWritable();
             await w.write(text);
@@ -1308,19 +1506,19 @@ document.addEventListener("input", e => {
     updateFieldPreview(path);
 });
 document.addEventListener("change", e => {
+    if (/^home(Columns|Rows)$/.test(e.target.dataset?.numberPath || "")) Object.values(COLLECTIONS).forEach(renderGrid);
     const el = e.target;
     if (el.dataset.boolPath) { setPath(cfg, el.dataset.boolPath, el.checked); changed(); }
     if (el.dataset.numberPath) {
         const n = Number.parseInt(el.value, 10);
         if (Number.isFinite(n) && n >= 1) setPath(cfg, el.dataset.numberPath, Math.min(8, n));
-        el.value = String(getPath(cfg, el.dataset.numberPath) || 4);
+        el.value = String(getPath(cfg, el.dataset.numberPath) || DEFAULTS[el.dataset.numberPath] || 3);
         changed();
     }
 });
 
 $("#tabs").onclick = e => { const b = e.target.closest("[data-tab]"); if (b) showTab(b.dataset.tab); };
-$("#btn-connect").onclick = connect;
-$("#btn-reconnect").onclick = reconnect;
+$("#btn-connect").onclick = () => (!dirHandle && savedHandle ? reconnect() : connect());
 $("#btn-preview").onclick = () => window.open("index.html", "_blank", "noopener");
 $("#btn-save").onclick = save;
 $("#btn-open").onclick = () => $("#file-config").click();
@@ -1338,6 +1536,10 @@ $("#btn-pending").onclick = async () => {
 };
 $("#btn-set-hero-video").onclick = setHeroVideoFromInput;
 $("#hero-video-url").onkeydown = e => { if (e.key === "Enter") setHeroVideoFromInput(); };
+$("#btn-generate-previews").onclick = () => generateMissingPreviews(false);
+$("#btn-redo-previews").onclick = () => { if (confirm("Recreate every YouTube preview? This can take a long time.")) generateMissingPreviews(true); };
+checkHelper();
+setInterval(checkHelper, 5000);
 $("#btn-renumber").onclick = () => {
     renumberTags(); changed();
     renderGrid(COLLECTIONS.showcaseVideos); renderEditor(COLLECTIONS.showcaseVideos);
@@ -1380,9 +1582,7 @@ window.addEventListener("keydown", e => {
             dirHandle = h;
             await loadFromFolder();
         } else {
-            const b = $("#btn-reconnect");
-            b.textContent = `Reconnect “${h.name}”`;
-            b.hidden = false;
+            updateStatus();
         }
     } catch {}
 })();

@@ -1,0 +1,47 @@
+/* capabilities.css */
+
+.capabilities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--grid-gap);
+    margin-top: 32px;
+}
+
+.capability-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: var(--card-padding);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.capability-card h3 {
+    margin-top: 0;
+    margin-bottom: 0;
+    color: var(--accent);
+}
+
+.capability-card p {
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.6;
+    font-size: var(--font-size-body);
+}
+
+/* Mobile & Tablet Screens */
+@media (max-width: 899px) {
+    .capabilities-grid {
+        grid-template-columns: 1fr; 
+    }
+}
+
+/* Chrono-Thread card: the animation sits behind the text and adds no height */
+.game-card { position: relative; overflow: hidden; isolation: isolate; border-color: var(--accent); display: flex; flex-direction: column; align-items: flex-start; }
+
+.game-preview { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+
+.game-card p { max-width: 60%; }
+
+.game-card .game-launch-btn { width: auto; margin-top: auto; padding: 8px 18px; background: var(--accent); border-color: var(--accent); color: #111313; }
