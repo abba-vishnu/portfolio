@@ -51,6 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Hover / focus behaviour for every preview, on any page
+    const players = new Map();   // card -> { start, stop }
     document.querySelectorAll("video.card-preview-video").forEach(vid => {
         const card = vid.closest(".card");
         let wanted = false; // true while the pointer or keyboard focus is on the card
@@ -77,10 +78,56 @@ document.addEventListener("DOMContentLoaded", () => {
             vid.remove();
         }, { once: true });
 
-        // Mouse only, so a tap on a phone just opens the video
+        players.set(card, { start, stop });
+
+        // Mouse only here: a tap on a phone just opens the video. Touch screens are handled below.
         card.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") start(); });
-        card.addEventListener("pointerleave", stop);
+        card.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") stop(); });
         card.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) start(); });
         card.addEventListener("focusout", stop);
     });
+
+    // --- Touch screens: highlight and play the card nearest the middle of the screen ---
+    const touch = window.matchMedia("(hover: none)");
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!container || !players.size) return;
+    let current = null, timer = null;
+
+    function nearestCard() {
+        const midX = window.innerWidth / 2, midY = window.innerHeight / 2;
+        let best = null, bestDistance = Infinity;
+        container.querySelectorAll(".card").forEach(card => {
+            const r = card.getBoundingClientRect();
+            const x = r.left + r.width / 2, y = r.top + r.height / 2;
+            if (y < window.innerHeight * 0.2 || y > window.innerHeight * 0.8) return;
+            const distance = Math.hypot(x - midX, y - midY);
+            if (distance < bestDistance) { best = card; bestDistance = distance; }
+        });
+        return best;
+    }
+
+    function pick() {
+        const next = touch.matches && !calm.matches && !document.hidden ? nearestCard() : null;
+        if (current && current !== next) {
+            current.classList.remove("is-centred");
+            players.get(current)?.stop();
+        }
+        current = next;
+        if (current) {
+            current.classList.add("is-centred");
+            players.get(current)?.start();   // one preview at a time
+        }
+    }
+
+    // Wait for the scroll to settle, so cards flicked past are never downloaded
+    const pickSoon = () => {
+        if (!touch.matches && !current) return;
+        clearTimeout(timer);
+        timer = setTimeout(pick, 150);
+    };
+    window.addEventListener("scroll", pickSoon, { passive: true });
+    window.addEventListener("resize", pickSoon);
+    window.addEventListener("load", pickSoon);
+    document.addEventListener("visibilitychange", pick);   // pause in the background, resume on return
+    pickSoon();
 });

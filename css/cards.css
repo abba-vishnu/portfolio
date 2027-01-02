@@ -68,6 +68,16 @@ a.card-link {
     filter: brightness(0.85);
 }
 
+/* Touch screens: only the card that is previewing is highlighted (showcase.js adds is-centred) */
+@media (hover: none) {
+    #vimeo-grid-container .card:hover { transform: none; border-color: var(--border-color); box-shadow: none; }
+    #vimeo-grid-container .card:hover .thumb-container img,
+    #vimeo-grid-container .card:hover .thumb-container video { transform: none; filter: none; }
+    #vimeo-grid-container .card:hover .play-overlay { transform: translate(-50%, -50%) scale(0.9); background: rgba(17, 19, 19, 0.85); border-color: var(--border-color); }
+    #vimeo-grid-container .card:hover .play-overlay svg { fill: var(--text-primary); }
+    #vimeo-grid-container .card.is-centred { transform: translateY(-6px); border-color: var(--accent); box-shadow: var(--shadow-card); }
+}
+
 /* Hover preview: sits over the thumbnail, visible only while playing */
 .thumb-container video.card-preview-video {
     opacity: 0;
